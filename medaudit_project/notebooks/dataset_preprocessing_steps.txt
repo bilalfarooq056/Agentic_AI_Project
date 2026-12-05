@@ -1,0 +1,338 @@
+-----------------------------------------------
+========= DATSETS & it's Resources ============
+ -  CMS 2008-2010 Data Entrepreneurs’ Synthetic Public Use File (DE-SynPUF)__
+ -  MIMIC-IV-Note: Deidentified free-text clinical notes
+    Alistair Johnson  ,  Tom Pollard  ,  Steven Horng  ,  Leo Anthony Celi  ,  Roger Mark 
+    Published: Jan. 6, 2023. Version: 2.2 ...!!!
+-   Medical Transcriptions
+-  |||||  Final DATASET COLLECTION: synthea  |||||
+Medical transcription data scraped from mtsamples.com
+=========  important claiming NOTES ==========
+These are different datasets and different patients.
+So we must NOT pretend that a MIMIC clinical note belongs to a CMS claim.
+----------------------------------------------
+
+healthcare-compliance-audit-agent/
+│
+├── data/
+│   ├── raw/
+│   │   ├── synthea/
+│   │   │   ├── patients.csv
+│   │   │   ├── encounters.csv
+│   │   │   ├── conditions.csv
+│   │   │   ├── procedures.csv
+│   │   │   ├── observations.csv
+│   │   │   ├── medications.csv
+│   │   │   ├── careplans.csv
+│   │   │   ├── payers.csv
+│   │   │   └── ...
+│   │   │
+│   │   ├── claims/
+│   │   │   └── cms/
+│   │   │       ├── Benefciary/
+│   │   │       ├── Inpatient/
+│   │   │       └── Outpatient/
+│   │   │
+│   │   └── policies/
+│   │
+│   ├── processed/
+│   │   ├── synthea/
+│   │   ├── claims/
+│   │   │   └── audit_claims_inpatient.csv
+│   │   └── joined/
+│   │
+│   └── synthetic/
+│       └── audit_cases/
+│
+├── notebooks/
+├── src/
+├── rag/
+├── models/
+├── outputs/
+└── README.md
+
+
+current status for DATA A:
+CMS DE-SynPUF
+      ↓
+66,773 raw inpatient rows
+      ↓
+SEGMENT = 1
+      ↓
+66,705 unique claims
+      ↓
+Dates cleaned
+      ↓
+Diagnosis + Procedure codes consolidated
+      ↓
+Payment validation
+      ↓
+Audit flags added
+      ↓
+audit_claims_inpatient.csv
+      ↓
+11.9 MB ✅
+
+-- the new dataset synthea
+
+Raw Synthea
+     ↓
+Understand relationships ✅
+     ↓
+Determine usable audit cases ← WE ARE HERE
+     ↓
+Clean/select data
+     ↓
+Create audit_cases.csv
+     ↓
+Build audit rules
+
+
+
+
+Healthcare Compliance Audit Agent
+│
+├── 1. Dataset Selection
+│      ├── CMS Claims              ✅ Historical/reference
+│      └── Synthea                 ✅ FINAL ACTIVE DATASET
+│
+├── 2. Synthea Data Understanding
+│      ├── Patients                 ✅
+│      ├── Encounters               ✅
+│      ├── Conditions                ✅
+│      └── Procedures                ✅
+│
+├── 3. Data Validation
+│      ├── Patient references       ✅
+│      ├── Encounter references     ✅
+│      ├── Missing claim costs      ✅
+│      └── Data integrity           ✅
+│
+├── 4. Build Audit Cases
+│      ├── Diagnosis + Procedure    ✅
+│      ├── Join by Encounter        ✅
+│      └── 2,285 audit cases        ✅ CURRENT DATA
+│
+├── 5. Audit Logic
+│      ├── Clinical consistency     ⬅️ NEXT
+│      ├── Procedure validation
+│      ├── Cost anomaly checks
+│      └── Coverage checks
+│
+├── 6. Policy / RAG
+│      ├── Healthcare policies
+│      ├── Policy documents
+│      ├── Embeddings
+│      └── Vector database
+│
+├── 7. AI Audit Agent
+│      ├── Case investigation
+│      ├── Evidence retrieval
+│      ├── Risk assessment
+│      └── Human-in-the-loop
+│
+├── 8. Audit Report
+│      ├── Finding
+│      ├── Evidence
+│      ├── Policy reference
+│      └── Recommendation
+│
+└── 9. Web Application
+       ├── Backend
+       ├── Agent workflow
+       └── Frontend
+
+_________________________   file structure currently following   _________________
+healthcare-compliance-audit-agent/
+│
+├── data/
+│
+├── notebooks/
+│   │
+│   ├── 01_synthea_data_exploration.ipynb
+│   ├── 02_synthea_data_cleaning.ipynb
+│   ├── 03_audit_case_creation.ipynb
+│   ├── 04_audit_rules_testing.ipynb
+│   ├── 05_policy_rag.ipynb
+│   ├── 06_langgraph_agent_testing.ipynb
+│   └── 07_end_to_end_audit_testing.ipynb
+│
+├── src/
+│   ├── data/
+│   ├── audit/
+│   ├── rag/
+│   ├── agents/
+│   └── tools/
+│
+├── data/
+├── models/
+├── outputs/
+└── README.md
+
+
+======== what is our real work flow is ============
+                 HOSPITAL CLAIM
+                       │
+                       ▼
+              ┌─────────────────┐
+              │   CLAIM DATA    │
+              │                 │
+              │ diagnosis       │
+              │ procedure       │
+              │ payer           │
+              │ claim cost      │
+              │ encounter type  │
+              └────────┬────────┘
+                       │
+                       ▼
+              ┌─────────────────┐
+              │ CLINICAL CHECK  │
+              │                 │
+              │ Does the        │
+              │ procedure make  │
+              │ sense given the │
+              │ diagnosis?      │
+              └────────┬────────┘
+                       │
+                       ▼
+              ┌─────────────────┐
+              │ BILLING CHECK   │
+              │                 │
+              │ Is the amount / │
+              │ payer / coding  │
+              │ suspicious?     │
+              └────────┬────────┘
+                       │
+                       ▼
+              ┌─────────────────┐
+              │ POLICY CHECK    │
+              │                 │
+              │ Does the claim  │
+              │ follow policy / │
+              │ billing rules?  │
+              └────────┬────────┘
+                       │
+                       ▼
+              ┌─────────────────┐
+              │ EVIDENCE LAYER  │
+              │                 │
+              │ Collect all     │
+              │ supporting and  │
+              │ contradicting   │
+              │ evidence        │
+              └────────┬────────┘
+                       │
+                       ▼
+              ┌─────────────────┐
+              │ AUDIT AGENT     │
+              │                 │
+              │ Reason over     │
+              │ evidence        │
+              └────────┬────────┘
+                       │
+                       ▼
+             ┌────────────────────┐
+             │ FINAL AUDIT REPORT │
+             └────────────────────┘
+             
+==========----------------------==================
+              PROJECT
+                 │
+                 ▼
+        ┌────────────────┐
+        │ Dataset loaded │       ✅
+        └───────┬────────┘
+                ▼
+        ┌────────────────┐
+        │ Data cleaned   │       ✅
+        └───────┬────────┘
+                ▼
+        ┌────────────────┐
+        │ Audit cases    │       ✅ 2,285
+        └───────┬────────┘
+                ▼
+        ┌────────────────────┐
+        │ Clinical evidence  │
+        │ exploration        │       ← WE ARE HERE
+        └─────────┬──────────┘
+                  │
+                  ▼
+        ┌────────────────────┐
+        │ Billing evidence   │       ⏳
+        └─────────┬──────────┘
+                  ▼
+        ┌────────────────────┐
+        │ Policy evidence    │       ⏳
+        └─────────┬──────────┘
+                  ▼
+        ┌────────────────────┐
+        │ Agent workflow     │       ⏳
+        └─────────┬──────────┘
+                  ▼
+        ┌────────────────────┐
+        │ Audit report       │       ⏳
+        └────────────────────┘             
+
+
+_+_+_+_ what we have done so far and created a successful csv's for it _+_+_+_
+- audit_cases.csv → which claims/cases need auditing
+- clinical_evidence.csv → what clinical information we found about those cases
+
+Audit Case
+   │
+   ├── Diagnosis evidence
+   │     └── EVIDENCE_STATUS
+   │
+   ├── Procedure → Reason evidence
+   │     ├── RELATIONSHIP_SCORES
+   │     ├── MIN_RELATIONSHIP_SCORE
+   │     ├── AVG_RELATIONSHIP_SCORE
+   │     ├── WEAK_RELATIONSHIP_COUNT
+   │     └── WEAK_RELATIONSHIP_RATIO
+   │
+   └── Evidence availability
+         ├── EVIDENCE_QUALITY
+         └── EVIDENCE_COMPLETENESS_SCORE
+
+======================================== ML PIPELINE ========================
+CMS
+ ↓
+Feature Engineering
+ ↓
+Target
+ ↓
+Train/Test Split
+ ↓
+Preprocessing
+ ↓
+5 ML Models
+ ↓
+Model Comparison
+ ↓
+Random Forest
+ ↓
+Threshold Tuning
+ ↓
+Final Suspicious Case Detector         
+
+
+====== ------- synthea ---------- ========
+Synthea
+   ↓
+Clinical Features
+   ↓
+XGBoost
+   ↓
+Risk Probability
+   ↓
+Threshold = 0.15
+   ↓
+Suspicious Clinical Cases
+   ↓
+RAG
+   ↓
+LLM
+   ↓
+LangGraph Agents
+   ↓
+Compliance Report
