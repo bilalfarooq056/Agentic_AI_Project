@@ -1,0 +1,35 @@
+# Python virtual environments
+venv/
+.venv/
+gpu_venv/
+*_venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+**/.streamlit/secrets.toml
+*.key
+*.pem
+
+# Runtime checkpoints and generated outputs
+.medaudit/
+outputs/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# Temporary files and archives
+*.bak
+*.zip
+*~
+.DS_Store
