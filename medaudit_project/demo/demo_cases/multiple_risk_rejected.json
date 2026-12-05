@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "exported_at_utc": "2026-12-05T09:36:33.308785+00:00",
+  "label": "Multiple Risk Signals - Human Rejected",
+  "encounter_id": "4f41385b-e848-4c05-86f6-90f79bdb5ba4",
+  "lifecycle_status": "INCONCLUSIVE — MANUAL FOLLOW-UP",
+  "backend_audit_status": "inconclusive",
+  "agent_error_type": null,
+  "iteration": 1,
+  "max_iterations": 6,
+  "validation": {
+    "passed": true,
+    "issues": []
+  },
+  "clinical_evidence_summary": {
+    "evidence_status": "REASON_DOES_NOT_MATCH",
+    "clinical_mismatch": true,
+    "procedure_reason_coverage": 0.3333333333333333,
+    "processed_evidence_completeness_score": 0.5,
+    "weak_relationship_ratio": 0.0
+  },
+  "billing_evidence_summary": {
+    "encounter_class": "wellness",
+    "high_acuity_proc_in_wellness": true,
+    "procedure_cost_to_class_median_ratio": 84.45645409243156,
+    "total_procedure_cost": 56860.73
+  },
+  "ml_risk_summary": {
+    "ml_mismatch_probability": 0.3533,
+    "ml_flagged": true,
+    "threshold_used": 0.15
+  },
+  "policy_candidates": [
+    {
+      "topic": "bone_density",
+      "expected_policy_id": "150.3",
+      "status": "candidate_excerpts_retrieved",
+      "applicability_verified": false,
+      "matched_procedures": [
+        {
+          "code": "312681000",
+          "description": "Bone density scan (procedure)",
+          "reason_description": null
+        }
+      ]
+    }
+  ],
+  "assessment_versions": [
+    "**Audit Conclusion:**\n\n**Verdict:** Potential clinical compliance concern\n\n**Key Evidence:**\n\n* Clinical evidence: procedure_reason_coverage = 0.3333333333333333 (33.33% of procedures have a documented procedure-specific reason)\n* Clinical evidence: evidence_status = REASON_DOES_NOT_MATCH (the documented encounter reason does not match the diagnosis according to the available clinical evidence)\n* Clinical evidence: clinical_mismatch = true (an important signal that requires investigation)\n* Clinical evidence: evidence_completeness_score = 0.5 (the clinical record is incomplete)\n* Billing evidence: procedure_cost_to_class_median_ratio = 84.45645409243156 (the total procedure cost exceeds the encounter-class median)\n* ML risk score: ml_mismatch_probability = 0.3533 (a supporting statistical signal only)\n\n**Interpretation:**\n\nThe clinical evidence indicates that there may be a clinical compliance concern. The procedure_reason_coverage is low, indicating that only 33.33% of procedures have a documented procedure-specific reason. The evidence_status is REASON_DOES_NOT_MATCH, which suggests that the documented encounter reason does not match the diagnosis. The clinical_mismatch flag is true, indicating that there may be a discrepancy between the documented reason and the diagnosis. Additionally, the evidence_completeness_score is 0.5, indicating that the clinical record is incomplete.\n\nThe billing evidence shows that the total procedure cost exceeds the encounter-class median, which may indicate overbilling. However, this alone is not sufficient to establish a billing anomaly or compliance concern.\n\nThe ML risk score indicates a potential mismatch, but this is a supporting statistical signal only and should not override direct clinical or billing evidence.\n\n**Policy Grounding:**\n\nNo directly applicable policy was found in the policy evidence. The policy topic \"bone_density\" was matched, but the applicability was not verified.\n\n**Recommended Action:**\n\nFurther investigation is required to verify the clinical compliance concern. The clinical record should be reviewed to ensure that all procedures have a documented procedure-specific reason, and the documented encounter reason should be verified to match the diagnosis. Additionally, the billing evidence should be reviewed to ensure that the total procedure cost is accurate and compliant with Medicare requirements.\n\n**Important Limitations/Caveats:**\n\n* The clinical evidence is incomplete, which may impact the accuracy of the clinical compliance concern.\n* The billing evidence is based on a unitless ratio, which may not accurately reflect the total procedure cost.\n* The ML risk score is a supporting statistical signal only and should not override direct clinical or billing evidence.\n\n**Assumptions:**\n\n* The clinical record is accurate and complete.\n* The billing evidence is accurate and compliant with Medicare requirements.\n* The ML risk score is a reliable indicator of potential clinical compliance concerns.\n\nNote: This audit conclusion is based on the available evidence and should be reviewed and verified by a human compliance reviewer."
+  ],
+  "reviewer_follow_up_queries": [],
+  "observed_graph_nodes": [],
+  "note": "AI assessment approval is not a clinical or legal compliance determination. RAG policy applicability is unverified unless stated otherwise.",
+  "demo_notice": "Synthetic, precomputed audit demonstration. The human reviewer did not approve the assessment. Manual follow-up is required."
+}
